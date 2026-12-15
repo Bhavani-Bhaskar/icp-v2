@@ -1,0 +1,8 @@
+{
+  "lidar_topic": "/point_cloud_raw",
+  "imu_topic": "/zed2i/zed_node/imu/data_raw",
+  "predicted_topic": "/icp/odom",
+  "output_hz": 60.0,
+  "maximum_state_age_s": 0.5,
+  "deskew": false
+}
