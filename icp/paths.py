@@ -21,3 +21,8 @@ def default_config() -> Path:
 def bundled_trajectory(dataset: str) -> Path:
     """Return the bundled final-release trajectory for dataset 1 or 2."""
     return package_share() / 'trajectories' / f'dataset_{dataset}' / 'trajectory.csv'
+
+
+def bundled_reference(dataset: str) -> Path:
+    """Return the bundled evaluation-only /odom trajectory for dataset 1 or 2."""
+    return package_share() / 'trajectories' / f'dataset_{dataset}' / 'reference.csv'

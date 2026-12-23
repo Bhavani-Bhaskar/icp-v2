@@ -33,25 +33,6 @@ colcon build --symlink-install --packages-select icp
 source install/setup.bash
 ```
 
-## Replay bundled trajectories
-
-```bash
-ros2 launch icp trajectory_replay.launch.py dataset:=1 speed:=1
-ros2 launch icp trajectory_replay.launch.py dataset:=1 speed:=2
-ros2 launch icp trajectory_replay.launch.py dataset:=2 speed:=5
-```
-
-`speed` accepts any positive multiplier, such as `0.5`, `1`, `2`, or `5`.
-The complete route bounds are reserved before animation, preventing the view
-from jumping or clipping as the path grows.
-
-You can also provide another LocBench trajectory CSV:
-
-```bash
-ros2 run icp trajectory_viewer \
-  --trajectory /absolute/path/to/trajectory.csv --speed 2
-```
-
 ## Run live ICP
 
 Start ICP before replaying the bag:
@@ -90,6 +71,28 @@ ros2 run icp icp_pipeline run /absolute/path/to/new_cache \
 
 The replay writes `states.npz`, `trajectory.csv`, `runtime.json`, and
 `configuration.json`. Existing run directories are never overwritten.
+
+## Replay bundled trajectories
+
+```bash
+ros2 launch icp trajectory_replay.launch.py dataset:=1 speed:=1
+ros2 launch icp trajectory_replay.launch.py dataset:=1 speed:=2
+ros2 launch icp trajectory_replay.launch.py dataset:=2 speed:=5
+```
+
+`speed` accepts any positive multiplier, such as `0.5`, `1`, `2`, or `5`.
+The viewer shows the ICP odometry and recorded `/odom` reference side by side
+in the trajectory panel, plus XY position error versus elapsed time. The
+complete route bounds are reserved before animation, preventing the view from
+jumping or clipping as the path grows.
+
+You can also provide another LocBench trajectory CSV:
+
+```bash
+ros2 run icp trajectory_viewer \
+  --trajectory /absolute/path/to/trajectory.csv \
+  --reference /absolute/path/to/reference.csv --speed 2
+```
 
 ## Evidence boundary
 

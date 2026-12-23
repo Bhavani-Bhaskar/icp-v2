@@ -1,4 +1,4 @@
-"""Launch a bundled ICP trajectory at an adjustable playback speed."""
+"""Launch a bundled ICP/reference trajectory at adjustable playback speed."""
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -20,6 +20,11 @@ def generate_launch_description():
             default_value='1.0',
             description='Positive playback multiplier such as 1, 2, or 5.',
         ),
+        DeclareLaunchArgument(
+            'reference',
+            default_value='auto',
+            description='Reference /odom CSV, or auto for the selected dataset.',
+        ),
         Node(
             package='icp',
             executable='trajectory_viewer',
@@ -28,6 +33,7 @@ def generate_launch_description():
             arguments=[
                 '--dataset', LaunchConfiguration('dataset'),
                 '--speed', LaunchConfiguration('speed'),
+                '--reference', LaunchConfiguration('reference'),
             ],
         ),
     ])
